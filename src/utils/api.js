@@ -1,19 +1,21 @@
+const LIVE_RENDER_BACKEND_URL = 'https://learnhub-project-uhqy.onrender.com';
+const DEPRECATED_RAILWAY_HOST = 'learnhub-backend-production-6be3.up.railway.app';
+
 /**
  * Returns the base URL for API requests.
- * In development, use VITE_API_URL env variable if set, otherwise fallback to localhost.
- * In production (Vercel/Render), env variable will be supplied.
+ * In development, uses VITE_API_URL (ignoring deprecated Railway URLs) or localhost:5000.
+ * In production (Vercel/Render), routes to the live Render backend unless overridden.
  */
 export const getApiUrl = () => {
-    // Prefer explicit env var, otherwise infer from hostname.
-    if (import.meta.env && import.meta.env.VITE_API_URL) {
-        return import.meta.env.VITE_API_URL;
+    const envUrl = import.meta.env?.VITE_API_URL?.trim().replace(/\/+$/, '');
+    if (envUrl && !envUrl.includes(DEPRECATED_RAILWAY_HOST)) {
+        return envUrl;
     }
-    // If running on a known production host, use its API endpoint.
+
     const hostname = window.location.hostname;
     if (hostname.includes('render.com') || hostname.includes('vercel.app')) {
-        // Live Render backend URL
-        return 'https://learnhub-project-uhqy.onrender.com';
+        return LIVE_RENDER_BACKEND_URL;
     }
-    // Default to localhost for local dev
+
     return 'http://localhost:5000';
 };
