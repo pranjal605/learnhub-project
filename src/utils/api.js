@@ -11,8 +11,8 @@ export const getApiUrl = () => {
     // If running on a known production host, use its API endpoint.
     const hostname = window.location.hostname;
     if (hostname.includes('render.com') || hostname.includes('vercel.app')) {
-        // Example production backend URL (adjust if different)
-        return 'https://learnhub-backend-production-6be3.up.railway.app';
+        // Live Render backend URL
+        return 'https://learnhub-project-uhqy.onrender.com';
     }
     // Default to localhost for local dev
     return 'http://localhost:5000';

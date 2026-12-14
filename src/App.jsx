@@ -11,6 +11,7 @@ import AdminPanel from './pages/AdminPanel';
 import CodingPractice from './pages/CodingPractice';
 import ProfileDashboard from './pages/ProfileDashboard';
 import Navbar from './components/Navbar';
+import Footer from './components/Footer';
 import AICareerNavigator from './pages/AICareerNavigator';
 
 function App() {
@@ -34,6 +35,7 @@ function App() {
                         <Route path="/admin" element={<AdminPanel />} />
                     </Routes>
                 </main>
+                <Footer />
             </div>
         </Router>
     );

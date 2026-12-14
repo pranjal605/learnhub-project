@@ -1,54 +1,66 @@
 import { Link } from 'react-router-dom';
-import { Database, Network, Cpu, Code2, Layout, Boxes } from 'lucide-react';
+import * as LucideIcons from 'lucide-react';
 import { learningData } from '../data/learningData';
 
-const iconMap = {
-    'dsa': <Boxes size={32} />,
-    'dbms': <Database size={32} />,
-    'os': <Cpu size={32} />,
-    'cn': <Network size={32} />,
-    'webdev': <Layout size={32} />,
-    'software-eng': <Code2 size={32} />
-};
-
-const subjectDescriptions = {
-    'dsa': 'Master problem-solving with data structures and efficient algorithms.',
-    'dbms': 'Learn relational databases, SQL queries, and normalization.',
-    'os': 'Explore process management, memory allocation, and OS concepts.',
-    'cn': 'Understand networking layers, TCP/IP, and internet protocols.',
-    'webdev': 'Build responsive websites using HTML, CSS, and JavaScript.',
-    'software-eng': 'SDLC models, agile methodologies, and design patterns.'
-};
-
 function SubjectSelection() {
-    const subjects = learningData.subjects.map(s => ({
-        ...s,
-        icon: iconMap[s.id] || <Layout size={32} />,
-        description: subjectDescriptions[s.id] || 'Explore curated topics and resources.'
-    }));
+    const subjects = learningData.subjects;
+
+    const renderIcon = (iconName, color) => {
+        const Icon = LucideIcons[iconName] || LucideIcons.BookOpen;
+        return (
+            <div className="logo-icon" style={{
+                background: `linear-gradient(135deg, ${color}, #000000)`,
+                width: '64px',
+                height: '64px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                marginBottom: '1.5rem',
+                boxShadow: `0 8px 16px -4px ${color}66`
+            }}>
+                <Icon size={32} color="white" />
+            </div>
+        );
+    };
+
+    const subjectDescriptions = {
+        'dsa': 'Master algorithms and data structures through structured roadmaps.',
+        'dbms': 'Learn relational databases, SQL queries, and normalization.',
+        'os': 'Explore process management, memory allocation, and OS concepts.',
+        'cn': 'Understand networking layers, TCP/IP, and internet protocols.',
+        'webdev': 'Build modern, responsive web applications using the latest tech.',
+        'software-eng': 'SDLC models, agile methodologies, and professional design patterns.'
+    };
 
     return (
-        <div className="subjects-page py-12">
+        <div className="section">
             <div className="container">
-                <div className="mb-10 text-center">
-                    <h1 className="text-3xl font-bold mb-2">Select a Subject</h1>
-                    <p className="text-muted">Choose a stream to explore curated topics and resources.</p>
+                <div className="text-center mb-16 animate-fade-in">
+                    <h1 className="mb-4">Master Your Core Subjects</h1>
+                    <p className="text-text-muted max-w-2xl mx-auto">
+                        Choose a subject to explore our curated roadmaps, learning resources,
+                        quizzes, and coding practice environments.
+                    </p>
                 </div>
 
-                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {subjects.map((subject) => (
-                        <Link key={subject.id} to={`/subjects/${subject.id}`} className="card flex flex-col items-center text-center p-8 hover:border-primary transition-all">
-                            <div
-                                className="p-4 rounded-2xl mb-6 text-white"
-                                style={{ backgroundColor: subject.color }}
-                            >
-                                {subject.icon}
+                <div className="grid grid-cols-3 gap-8">
+                    {subjects.map((subject, i) => (
+                        <Link
+                            key={subject.id}
+                            to={`/subjects/${subject.id}`}
+                            className="card flex flex-col items-center text-center animate-fade-in group"
+                            style={{ animationDelay: `${i * 100}ms` }}
+                        >
+                            <div className="flex-1 flex flex-col items-center">
+                                {renderIcon(subject.icon, subject.color)}
+                                <h3 className="mb-3 group-hover:text-primary transition-colors">{subject.name}</h3>
+                                <p className="text-text-muted mb-6 text-sm leading-relaxed">
+                                    {subjectDescriptions[subject.id] || 'Explore curated topics and resources.'}
+                                </p>
                             </div>
-                            <h3 className="text-xl font-bold mb-3">{subject.name}</h3>
-                            <p className="text-muted mb-6">{subject.description}</p>
-                            <span className="btn btn-outline w-full group-hover:bg-primary group-hover:text-white">
-                                Explore Topics
-                            </span>
+                            <div className="btn btn-outline w-full group-hover:bg-primary group-hover:text-white group-hover:border-primary mt-auto">
+                                Launch Course
+                            </div>
                         </Link>
                     ))}
                 </div>

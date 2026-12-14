@@ -1,4 +1,3 @@
-
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { BookOpen, User, LogOut, Sparkles } from 'lucide-react';
 
@@ -10,26 +9,13 @@ function Navbar() {
     const isActive = (path) => location.pathname === path;
 
     return (
-        <nav className="navbar-glass" style={{
-            position: 'sticky',
-            top: 0,
-            zIndex: 100,
-            padding: '1rem 0',
-            background: 'rgba(10, 10, 15, 0.7)',
-            backdropFilter: 'blur(12px)',
-            borderBottom: '1px solid rgba(255, 255, 255, 0.05)'
-        }}>
-            <div className="container flex justify-between items-center">
-                <Link to="/" className="logo-container flex items-center gap-2">
-                    <div style={{
-                        background: 'linear-gradient(135deg, #8b5cf6, #3b82f6)',
-                        padding: '8px',
-                        borderRadius: '12px',
-                        display: 'flex'
-                    }}>
+        <nav className="navbar-glass">
+            <div className="container flex flex-wrap justify-between items-center py-4">
+                <Link to="/" className="flex items-center gap-2">
+                    <div className="logo-icon">
                         <BookOpen size={24} color="white" />
                     </div>
-                    <span style={{
+                    <span className="logo-text" style={{
                         fontSize: '1.5rem',
                         fontWeight: '700',
                         fontFamily: 'var(--font-heading)',
@@ -39,36 +25,28 @@ function Navbar() {
                     </span>
                 </Link>
 
-                <div className="nav-links flex items-center gap-1">
+                <div className="nav-links flex items-center gap-2">
                     <NavLink to="/subjects" active={isActive('/subjects')}>Subjects</NavLink>
                     <NavLink to="/career-navigator" active={isActive('/career-navigator')} badge="New">
                         <Sparkles size={16} />
                         Navigator
                     </NavLink>
 
-                    <div style={{ width: '1px', height: '24px', background: 'var(--glass-border)', margin: '0 1rem' }}></div>
+                    <div style={{ width: '1px', height: '24px', background: 'var(--glass-border)', margin: '0 0.5rem' }}></div>
 
-                    <Link to="/profile" className={`nav-icon-btn ${isActive('/profile') ? 'active' : ''}`} style={{
-                        padding: '10px',
-                        borderRadius: '50%',
-                        color: 'var(--text-muted)',
-                        transition: 'all 0.2s',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center'
-                    }}>
+                    <Link to="/profile" className={`nav-link-item ${isActive('/profile') ? 'active' : ''}`} style={{ padding: '10px', borderRadius: '50%' }}>
                         <User size={20} />
                     </Link>
 
                     {isLoggedIn ? (
                         <>
-                            <Link to="/dashboard" className="nav-link">Dashboard</Link>
-                            <button className="btn-icon">
-                                <LogOut size={20} />
+                            <Link to="/dashboard" className="nav-link-item">Dashboard</Link>
+                            <button className="btn btn-outline" style={{ padding: '8px' }}>
+                                <LogOut size={18} />
                             </button>
                         </>
                     ) : (
-                        <Link to="/auth" className="btn btn-primary" style={{ padding: '0.6rem 1.5rem', fontSize: '0.9rem' }}>
+                        <Link to="/auth" className="btn btn-primary" style={{ padding: '0.6rem 1.2rem', fontSize: '0.85rem' }}>
                             Sign In
                         </Link>
                     )}
@@ -79,25 +57,7 @@ function Navbar() {
 }
 
 const NavLink = ({ to, children, active, badge }) => (
-    <Link to={to} style={{
-        padding: '0.6rem 1rem',
-        borderRadius: '12px',
-        color: active ? 'white' : 'var(--text-muted)',
-        background: active ? 'rgba(255, 255, 255, 0.05)' : 'transparent',
-        fontWeight: '500',
-        transition: 'all 0.2s',
-        display: 'flex',
-        alignItems: 'center',
-        gap: '0.5rem',
-        position: 'relative'
-    }}
-        onMouseEnter={(e) => {
-            if (!active) e.currentTarget.style.color = 'white';
-        }}
-        onMouseLeave={(e) => {
-            if (!active) e.currentTarget.style.color = 'var(--text-muted)';
-        }}
-    >
+    <Link to={to} className={`nav-link-item ${active ? 'active' : ''}`} style={{ position: 'relative' }}>
         {children}
         {badge && (
             <span style={{

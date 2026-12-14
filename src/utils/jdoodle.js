@@ -1,3 +1,5 @@
+import { getApiUrl } from './api';
+
 /**
  * JDoodle API execution utility
  * Calls the local backend proxy to handle execution securely
@@ -30,7 +32,7 @@ export const executeCode = async (sourceCode, language, stdin = '') => {
 
     // Call our local backend instead of JDoodle directly
     // This avoids CORS issues and keeps the Client Secret safe
-    const url = `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/execute`;
+    const url = `${getApiUrl()}/api/execute`;
 
     const body = {
         script: sourceCode,

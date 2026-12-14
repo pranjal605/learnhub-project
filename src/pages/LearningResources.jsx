@@ -1,5 +1,5 @@
 import { useParams, Link } from 'react-router-dom';
-import { ArrowLeft, Youtube, Clock, ExternalLink, Info, Code2, BookOpen } from 'lucide-react';
+import { ArrowLeft, Youtube, Clock, ExternalLink, Info, Code2, Sparkles, Star } from 'lucide-react';
 import { resourcesData } from '../data/learningData';
 
 function LearningResources() {
@@ -8,10 +8,8 @@ function LearningResources() {
     // Get resources for the specific topic, fallback to a generator if empty
     let resources = resourcesData[topicId] || [];
     if (resources.length < 8) {
-        // Find how many more we need
         const currentCount = resources.length;
         const additionalNeeded = 8 - currentCount;
-
         const creators = ['Gate Smashers', 'Neso Academy', 'Jenny\'s Lectures', 'Abdul Bari', 'Code With Harry', 'Apna College', 'TechDose', 'Kunal Kushwaha', 'Striver', 'Love Babbar'];
         const topicLabel = topicId.charAt(0).toUpperCase() + topicId.slice(1).replace('-', ' ');
 
@@ -20,10 +18,9 @@ function LearningResources() {
             return {
                 id: currentCount + i + 1,
                 creator: creator,
-                title: `${topicLabel} - ${creator} Special`,
+                title: `${topicLabel} - ${creator} Masterclass`,
                 difficulty: 'Intermediate',
                 duration: 'Playlist',
-                // Generate a YouTube search link if we don't have a specific URL
                 url: `https://www.youtube.com/results?search_query=${encodeURIComponent(creator + ' ' + topicLabel + ' playlist')}`
             };
         });
@@ -33,60 +30,83 @@ function LearningResources() {
     const topicName = topicId.charAt(0).toUpperCase() + topicId.slice(1).replace('-', ' ');
 
     return (
-        <div className="resources-page py-12">
+        <div className="section">
             <div className="container">
-                <Link to={`/subjects/${subjectId}`} className="inline-flex items-center gap-2 text-muted hover:text-primary mb-8 transition-colors">
-                    <ArrowLeft size={20} />
-                    <span>Back to Topics</span>
+                <Link to={`/subjects/${subjectId}`} className="inline-flex items-center gap-2 text-text-muted hover:text-white mb-10 transition-colors group">
+                    <ArrowLeft size={18} className="group-hover:-translate-x-1 transition-transform" />
+                    <span>Back to Curriculum</span>
                 </Link>
 
-                <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-10">
-                    <div>
-                        <h1 className="text-3xl font-bold mb-2">{topicName} Resources</h1>
-                        <p className="text-muted">High-quality curated content from industry experts.</p>
+                <div className="flex flex-col lg:flex-row justify-between items-start gap-8 mb-12">
+                    <div className="animate-fade-in">
+                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-glass-border bg-glass mb-4 text-xs font-semibold uppercase tracking-wider">
+                            <Sparkles size={12} className="text-secondary" />
+                            Curated Library
+                        </div>
+                        <h1 className="mb-3">{topicName}</h1>
+                        <p className="text-text-muted">Master this topic with hand-picked masterclasses from world-class educators.</p>
                     </div>
-                    <div className="flex flex-wrap gap-4">
-                        <Link to={`/practice/${subjectId}/${topicId}`} className="btn btn-outline p-4 px-8 border-primary text-primary hover:bg-primary hover:text-white">
-                            <Code2 size={20} /> Practice
+
+                    <div className="flex flex-wrap gap-4 animate-fade-in delay-100">
+                        <Link to={`/practice/${subjectId}/${topicId}`} className="btn btn-outline px-8 py-3">
+                            <Code2 size={20} /> Practice Now
                         </Link>
-                        <Link to={`/quiz/${topicId}`} className="btn btn-primary p-4 px-8">
-                            Take Topic Quiz
+                        <Link to={`/quiz/${topicId}`} className="btn btn-primary px-8 py-3">
+                            <Star size={20} /> Take Quiz
                         </Link>
                     </div>
                 </div>
 
-                <div className="grid grid-cols-1 gap-6">
-                    <div className="bg-blue-50 border border-blue-100 p-4 rounded-lg flex items-start gap-3 mb-4">
-                        <Info className="text-blue-500 mt-1" size={20} />
-                        <p className="text-blue-800 text-sm">
-                            <strong>Dynamic Learning:</strong> We've curated at least 8 top-tier resources. Each link opens in a new tab.
-                        </p>
+                <div className="glass-panel p-4 mb-10 border-secondary/20 flex items-center gap-4 animate-fade-in">
+                    <div className="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center text-secondary shrink-0">
+                        <Info size={20} />
                     </div>
+                    <p className="text-sm">
+                        <span className="font-bold">Neural Sync:</span> We've aggregated these resources based on community ratings and technical depth.
+                    </p>
+                </div>
 
-                    {resources.map((resource) => (
-                        <div key={resource.id} className="card p-6 flex flex-col md:flex-row justify-between items-center gap-6 hover:shadow-md transition-shadow">
-                            <div className="flex items-center gap-6 w-full md:w-auto">
-                                <div className="p-4 rounded-xl bg-red-50 text-red-500">
-                                    <Youtube size={40} />
-                                </div>
-                                <div>
-                                    <h3 className="text-xl font-bold mb-1">{resource.title}</h3>
-                                    <div className="flex flex-wrap items-center gap-4 text-sm text-muted">
-                                        <span className="font-semibold text-foreground">{resource.creator}</span>
-                                        <span className="flex items-center gap-1"><Clock size={14} /> {resource.duration}</span>
-                                        <span className={`badge badge-${resource.difficulty.toLowerCase()}`}>{resource.difficulty}</span>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    {resources.map((resource, i) => (
+                        <div
+                            key={resource.id}
+                            className="card group animate-fade-in flex flex-col h-full"
+                            style={{ animationDelay: `${i * 100}ms` }}
+                        >
+                            <div className="relative mb-6 rounded-[1.5rem] overflow-hidden aspect-video bg-bg-darker border border-glass-border">
+                                <div className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity">
+                                    <div className="w-16 h-16 rounded-full bg-red-600 flex items-center justify-center text-white shadow-glow">
+                                        <Youtube size={32} fill="currentColor" />
                                     </div>
+                                </div>
+                                <div className="absolute top-4 right-4 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md text-[10px] font-bold uppercase tracking-widest border border-white/10">
+                                    {resource.duration}
+                                </div>
+                                <div className="w-full h-full flex items-center justify-center opacity-20 grayscale">
+                                    <span className="font-bold text-lg">{resource.creator}</span>
                                 </div>
                             </div>
 
-                            <a
-                                href={resource.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="btn btn-outline whitespace-nowrap w-full md:w-auto flex items-center gap-2"
-                            >
-                                Watch Playlist <ExternalLink size={16} />
-                            </a>
+                            <div className="flex-1 flex flex-col">
+                                <div className="flex items-center gap-2 mb-3">
+                                    <span className="text-xs font-bold text-primary px-2 py-0.5 rounded bg-primary/10">
+                                        {resource.difficulty}
+                                    </span>
+                                    <span className="text-xs text-text-muted">•</span>
+                                    <span className="text-xs text-text-muted font-medium">{resource.creator}</span>
+                                </div>
+                                <h4 className="mb-6 line-clamp-2 group-hover:text-primary transition-colors flex-1">
+                                    {resource.title}
+                                </h4>
+                                <a
+                                    href={resource.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="btn btn-outline w-full py-2 flex items-center justify-center gap-2 group-hover:bg-red-600 group-hover:border-red-600 group-hover:text-white"
+                                >
+                                    Watch Now <ExternalLink size={16} />
+                                </a>
+                            </div>
                         </div>
                     ))}
                 </div>
