@@ -1,5 +1,6 @@
 
 import React, { useState } from 'react';
+import { getApiUrl } from '../utils/api';
 import './AICareerNavigator.css'; // We'll create this CSS file next
 
 const AICareerNavigator = () => {
@@ -17,7 +18,12 @@ const AICareerNavigator = () => {
 
 
     const handleFileChange = (e) => {
-        setResumeFile(e.target.files[0]);
+        const file = e.target.files[0];
+        if (file && !file.name.toLowerCase().endsWith('.pdf')) {
+            alert('Please upload a PDF file. Word documents (.doc, .docx) are not supported.');
+            return;
+        }
+        setResumeFile(file);
     };
 
     const handleGenerate = async () => {
@@ -38,10 +44,10 @@ const AICareerNavigator = () => {
             formData.append('resume', resumeFile);
             formData.append('role', roles.find(r => r.id === selectedRole).name);
 
-           const response = await fetch(`${import.meta.env.VITE_API_URL || 'https://learnhub-backend-production-6be3.up.railway.app'}`, {
+            const response = await fetch(`${getApiUrl()}/api/career/roadmap`, {
                 method: 'POST',
                 body: formData,
-            })/api/career/roadmap;
+            });
 
             if (!response.ok) {
                 const errorData = await response.json();
@@ -72,13 +78,13 @@ const AICareerNavigator = () => {
                         <div className="file-upload-wrapper">
                             <input
                                 type="file"
-                                accept=".pdf,.doc,.docx"
+                                accept=".pdf"
                                 onChange={handleFileChange}
                                 id="resume-upload"
                                 className="file-input"
                             />
                             <label htmlFor="resume-upload" className="file-label">
-                                {resumeFile ? resumeFile.name : 'Choose PDF/DOCX'}
+                                {resumeFile ? resumeFile.name : 'Choose PDF'}
                             </label>
                         </div>
                     </div>
